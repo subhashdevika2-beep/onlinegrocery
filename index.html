@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Grocery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            /* Background image with overlay for text readability */
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url("grocery.jpg") no-repeat center center fixed;
+            background-size: cover;
+        }
+        h1 {
+            text-align: center;
+            padding: 50px 0;
+            text-shadow: 2px 2px 5px black;
+        }
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav {
+            text-align: center;
+            padding-bottom: 30px;
+        }
+    </style>
+    <title>Home</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            /* Colorful gradient background */
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+        }
+
+        /* Gradient animation */
+        @keyframes gradientAnimation {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        h1 {
+            text-align: center;
+            padding: 50px 0;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav {
+            text-align: center;
+            padding-bottom: 30px;
+        }
+    </style>
+    <title>SuperMart 🛒</title>
+    <style>
+        /* Body & Background */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f7d794, #70a1ff, #7bed9f);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+            color: #333;
+        }
+
+        @keyframes gradientAnimation {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        /* Header */
+        h1 {
+            text-align: center;
+            padding: 40px 0;
+            font-size: 3em;
+            color: #fff;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+        }
+
+        /* Navigation */
+        nav {
+            text-align: center;
+            padding-bottom: 30px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Product Cards */
+        .products-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product {
+            background: rgba(255,255,255,0.8);
+            border-radius: 12px;
+            padding: 15px;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .product h3 {
+            margin: 10px 0 5px;
+        }
+
+        .product p {
+            margin: 5px 0;
+            font-weight: bold;
+            color: #2f3542;
+        }
+
+        .product button {
+            padding: 8px 12px;
+            border: none;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .product button:hover {
+            background: #ff4757;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>SuperMart 🛒</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products">Products</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+
+    <div class="products-container">
+        <div class="product">
+            <img src="apple.jpg" alt="Apple">
+            <h3>Apple</h3>
+            <p>₹120/kg</p>
+            <button onclick="addToCart('Apple',120)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="milk.jpg" alt="Milk">
+            <h3>Milk</h3>
+            <p>₹50/litre</p>
+            <button onclick="addToCart('Milk',50)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="rice.jpg" alt="Rice">
+            <h3>Rice</h3>
+            <p>₹60/kg</p>
+            <button onclick="addToCart('Rice',60)">Add to Cart</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert(name + " added to cart!");
+        }
+    </script>
+
+</body>
+</html>

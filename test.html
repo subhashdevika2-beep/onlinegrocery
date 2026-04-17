@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Test</h1>
+<button onclick="add()">Click Me</button>
+<p>Count: <span id="num">0</span></p>
+<script>
+var c=0;
+function add(){
+c++;
+document.getElementById('num').innerText=c;
+alert('Clicked! Count: '+c);
+}
+</script>
+</body>
+</html>

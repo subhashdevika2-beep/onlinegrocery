@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Your Cart</h1>
+<ul id="cartItems"></ul>
+
+<h3 id="total"></h3>
+
+<script src="script.js"></script>
+<script>
+    displayCart();
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+</head>
+<body>
+
+<h1>Your Cart 🛒</h1>
+
+<ul id="cart-items"></ul>
+<h3 id="total"></h3>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let list = document.getElementById("cart-items");
+let total = 0;
+
+cart.forEach(item => {
+    let li = document.createElement("li");
+    li.textContent = item.name + " - ₹" + item.price;
+    list.appendChild(li);
+    total += item.price;
+});
+
+document.getElementById("total").textContent = "Total: ₹" + total;
+</script>
+
+</body>
+</html>
+<ul id="cart-items"></ul>
+<h3 id="total"></h3>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let list = document.getElementById("cart-items");
+let total = 0;
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+}
+
+cart.forEach((item, index) => {
+    let li = document.createElement("li");
+    li.innerHTML = item.name + " - ₹" + item.price + 
+    " <button onclick='removeItem(" + index + ")'>Remove</button>";
+    
+    list.appendChild(li);
+    total += item.price;
+});
+
+document.getElementById("total").textContent = "Total: ₹" + total;
+</script>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - SuperMart 🛒</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: #2ecc71;
+            color: white;
+        }
+        h1 {
+            text-align: center;
+            padding: 50px 0;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background-color: rgba(255,255,255,0.9);
+            color: #333;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #27ae60;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #219150;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Checkout 🛒</h1>
+
+<div class="container">
+    <h2>Shipping Details</h2>
+    <form id="checkoutForm">
+        <input type="text" placeholder="Full Name" id="name" required>
+        <input type="text" placeholder="Address" id="address" required>
+        <input type="text" placeholder="Phone Number" id="phone" required>
+        <h3>Cart Summary</h3>
+        <ul id="cartItems"></ul>
+        <h3 id="total"></h3>
+        <button type="submit">Place Order</button>
+    </form>
+</div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let list = document.getElementById("cartItems");
+    let total = 0;
+
+    cart.forEach(item => {
+        let li = document.createElement("li");
+        li.textContent = item.name + " - ₹" + item.price;
+        list.appendChild(li);
+        total += item.price;
+    });
+
+    document.getElementById("total").textContent = "Total: ₹" + total;
+
+    document.getElementById("checkoutForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        alert("Order Placed Successfully! 🎉");
+        localStorage.removeItem("cart"); // clear cart
+        window.location.href = "index.html"; // redirect to home
+    });
+</script>
+
+</body>
+</html>
